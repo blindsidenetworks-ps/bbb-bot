@@ -36,6 +36,20 @@ npm install
 npm run build
 ```
 
+### Production helper script
+
+To deploy the built library to `/usr/local/bbb-ai-participant/bbb-bot`:
+
+```bash
+./deploy.sh
+```
+
+Optional clean install:
+
+```bash
+./deploy.sh --reset
+```
+
 ---
 
 ## Configuration
