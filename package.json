@@ -1,36 +1,36 @@
 {
-  "name": "bbb-bot",
-  "version": "0.1.0",
-  "description": "Headless BigBlueButton 3.0 client for chat",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "scripts": {
-    "build": "tsc",
-    "lint": "tsc --noEmit",
-    "dev": "tsc --watch",
-    "test": "tsx tests/ping-pong.ts",
-    "example": "tsx examples/basic.ts"
-  },
-  "keywords": [
-    "bigbluebutton",
-    "bbb",
-    "chat",
-    "bot"
-  ],
-  "license": "MIT",
-  "engines": {
-    "node": ">=20"
-  },
-  "dependencies": {
-    "dotenv": "^17.3.1",
-    "graphql": "^16.8.1",
-    "graphql-ws": "^5.16.0",
-    "ws": "^8.16.0"
-  },
-  "devDependencies": {
-    "@types/node": "^20.11.0",
-    "@types/ws": "^8.5.10",
-    "tsx": "^4.7.0",
-    "typescript": "^5.3.3"
-  }
+    "name": "bbb-bot",
+    "version": "0.1.0",
+    "description": "Headless BigBlueButton 3.0 client for chat",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "scripts": {
+        "build": "tsc",
+        "lint": "tsc --noEmit",
+        "dev": "tsc --watch",
+        "test": "tsx tests/ping-pong.ts",
+        "example": "tsx examples/basic.ts"
+    },
+    "keywords": [
+        "bigbluebutton",
+        "bbb",
+        "chat",
+        "bot"
+    ],
+    "license": "MIT",
+    "engines": {
+        "node": ">=20"
+    },
+    "dependencies": {
+        "dotenv": "^17.3.1",
+        "graphql": "^16.8.1",
+        "graphql-ws": "^5.16.0",
+        "ws": "^8.16.0"
+    },
+    "devDependencies": {
+        "@types/node": "^20.11.0",
+        "@types/ws": "^8.5.10",
+        "tsx": "^4.7.0",
+        "typescript": "^5.3.3"
+    }
 }
