@@ -87,7 +87,21 @@ export class GraphQLTransport {
                 },
             },
             retryAttempts: this.retryAttempts,
-            shouldRetry: () => true, // Always retry, even on normal closures (BBB forces reconnects after userJoinMeeting)
+            shouldRetry: (errOrCloseEvent) => {
+                // graphql-ws 44xx codes are permanent protocol-level rejections from the server
+                // (e.g. 4400 Bad Request, 4401 Unauthorized, 4403 Forbidden) — these mean the
+                // session token is invalid or expired and retrying will never succeed.
+                // Code 1000 (normal closure) must still retry: BBB forces a reconnect after
+                // the userJoinMeeting mutation to refresh the Hasura session.
+                if (errOrCloseEvent && typeof errOrCloseEvent === 'object' && 'code' in errOrCloseEvent) {
+                    const code = (errOrCloseEvent as { code: number }).code;
+                    if (code >= 4400 && code <= 4499) {
+                        console.warn(`[GraphQLTransport] Permanent server rejection (code ${code}), not retrying`);
+                        return false;
+                    }
+                }
+                return true;
+            },
             retryWait: async (retries) => {
                 // Fast retry: 100ms, 200ms, 500ms, then 1s
                 const delays = [100, 200, 500, 1000];
