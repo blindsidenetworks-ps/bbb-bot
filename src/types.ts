@@ -133,3 +133,24 @@ export const CURRENT_USER_MINIMAL_SUBSCRIPTION = `
     }
   }
 `;
+
+export const USER_SET_PRESENTER = `
+  mutation UserSetPresenter($userId: String!) {
+    userSetPresenter(userId: $userId)
+  }
+`;
+
+export const USERS_SUBSCRIPTION = `
+  subscription UsersSubscription {
+    user {
+      userId
+      name
+      role
+      presenter
+      joined
+      credentials {
+        userId
+      }
+    }
+  }
+`;

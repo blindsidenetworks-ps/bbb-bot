@@ -27,6 +27,7 @@ export class BBBApiClient {
       fullName: config.botName,
       role: config.role === 'moderator' ? 'MODERATOR' : 'VIEWER',
       redirect: 'false',
+      presenterAsDefault: 'false',
     };
 
     const joinUrl = this.buildUrl('join', params);

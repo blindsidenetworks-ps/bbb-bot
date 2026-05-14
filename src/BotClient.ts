@@ -10,6 +10,8 @@ import {
   BotEventMap,
   USER_JOIN_MEETING,
   USER_SET_CONNECTION_ALIVE,
+  USER_SET_PRESENTER,
+  USERS_SUBSCRIPTION,
 } from './types.js';
 
 interface UserJoinMeetingResponse {
@@ -30,6 +32,7 @@ export class BotClient extends EventEmitter {
   private chatMutation: ChatMutation | null = null;
   private userId: string | null = null;
   private initialSetupComplete: boolean = false;
+  private presenterAssigned: boolean = false;
 
   private isKeepaliveDebugEnabled(): boolean {
     return process.env.BBBBOT_DEBUG_KEEPALIVE === 'true';
@@ -118,6 +121,10 @@ export class BotClient extends EventEmitter {
     this.initialSetupComplete = true;
     if (this.config.debug) console.log('[DEBUG] Initial setup complete, subscriptions registered');
 
+    if (this.config.role === 'moderator') {
+      this.startPresenterAssignment();
+    }
+
     const keepaliveIntervalMs = this.resolveKeepaliveIntervalMs();
     this.sessionManager = new SessionManager(
       sessionData,
@@ -152,6 +159,48 @@ export class BotClient extends EventEmitter {
     );
 
     this.sessionManager.startKeepalive((error) => this.emit('error', error));
+  }
+
+  private startPresenterAssignment(): void {
+    if (!this.transport) return;
+
+    console.log('[BotClient] Starting presenter assignment watch (botUserId=%s)', this.userId);
+
+    interface UsersData {
+      user: Array<{ userId: string; joined: boolean; role: string }>;
+    }
+
+    this.transport.subscribe<UsersData>(
+      { query: USERS_SUBSCRIPTION, operationName: 'UsersSubscription' },
+      (data) => {
+        if (this.presenterAssigned || !data?.user) return;
+
+        const joined = data.user.filter((u) => u.joined);
+        console.log('[BotClient] UsersSubscription tick: joined=%d botUserId=%s', joined.length, this.userId);
+
+        const firstRealUser = joined.find((u) => u.userId !== this.userId);
+
+        if (firstRealUser) {
+          this.presenterAssigned = true;
+          console.log('[BotClient] Assigning presenter to first real user:', firstRealUser.userId);
+          this.assignPresenterToUser(firstRealUser.userId);
+        }
+      },
+      (error: Error) => {
+        console.error('[BotClient] UsersSubscription error:', error.message);
+      }
+    );
+  }
+
+  private async assignPresenterToUser(userId: string): Promise<void> {
+    if (!this.transport) return;
+
+    try {
+      await this.transport.mutate<{ userSetPresenter: boolean }>(USER_SET_PRESENTER, { userId });
+      console.log('[BotClient] userSetPresenter succeeded for userId:', userId);
+    } catch (error) {
+      console.error('[BotClient] userSetPresenter failed for userId:', userId, error);
+    }
   }
 
   private handleReconnection(): void {
