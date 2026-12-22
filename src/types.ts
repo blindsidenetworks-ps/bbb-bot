@@ -148,9 +148,6 @@ export const USERS_SUBSCRIPTION = `
       role
       presenter
       joined
-      credentials {
-        userId
-      }
     }
   }
 `;
