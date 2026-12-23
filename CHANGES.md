@@ -1,5 +1,10 @@
 # CHANGES.md
 
+## Unreleased
+
+### Changed
+- License changed from MIT to LGPL-3.0-or-later to align with BigBlueButton. Added LICENSE and per-file license headers.
+
 ## v0.1.0-4
 
 ### Changed

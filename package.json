@@ -17,7 +17,7 @@
         "chat",
         "bot"
     ],
-    "license": "MIT",
+    "license": "LGPL-3.0-or-later",
     "engines": {
         "node": ">=20"
     },

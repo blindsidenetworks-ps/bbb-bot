@@ -237,4 +237,6 @@ examples/
 
 ## License
 
-MIT
+LGPL-3.0-or-later, the same license family as BigBlueButton. See [LICENSE](LICENSE).
+
+Releases before this change were published under the MIT license; those copies remain available under MIT.
