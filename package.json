@@ -1,15 +1,20 @@
 {
     "name": "bbb-bot",
     "version": "0.2.0-1",
-    "description": "Headless BigBlueButton 3.0 client for chat",
+    "description": "Headless BigBlueButton 3.0 and 4.0 client library for chat bots",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
+    "files": [
+        "dist",
+        "CHANGES.md"
+    ],
     "scripts": {
         "build": "tsc",
         "lint": "tsc --noEmit",
         "dev": "tsc --watch",
         "test": "tsx tests/ping-pong.ts",
-        "example": "tsx examples/basic.ts"
+        "example": "tsx examples/basic.ts",
+        "prepack": "npm run build"
     },
     "keywords": [
         "bigbluebutton",

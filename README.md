@@ -31,24 +31,46 @@ BBB 3.0 replaced the legacy Meteor/MongoDB stack with a GraphQL layer. bbb-bot r
 
 ## Installation
 
+bbb-bot is published on npm:
+
 ```bash
-npm install
+npm install bbb-bot
+```
+
+The package holds the compiled JavaScript (`dist/`) and its type declarations. It needs Node.js 20
+or later and nothing else on the system.
+
+### From source
+
+```bash
+npm ci
 npm run build
 ```
 
+`npm pack` builds `dist/` first and writes `bbb-bot-<version>.tgz`, which installs like the
+published package (`npm install ./bbb-bot-<version>.tgz`).
+
 ### Production helper script
 
-To deploy the built library to `/usr/local/bbb-ai-participant/bbb-bot`:
+`deploy.sh` builds the library and copies it to `/usr/local/bbb-ai-participant/bbb-bot`, the
+layout older bbb-ai-participant deployments expect. New consumers install it from npm instead.
 
 ```bash
-./deploy.sh
+./deploy.sh          # or ./deploy.sh --reset for a clean install
 ```
 
-Optional clean install:
+### Releases
 
-```bash
-./deploy.sh --reset
-```
+CI (`.github/workflows/npm.yml`) typechecks, packs and smoke-tests the package on every push and
+pull request. A `v*` tag also publishes it to npm, after checking that the tag equals
+`v<package.json version>`. To release:
+
+1. Set `version` in `package.json` (for example `0.2.0-2`) and add the changes to `CHANGES.md`.
+2. Push `main`, then push the tag: `git tag v0.2.0-2 && git push origin v0.2.0-2`.
+
+Versions such as `0.2.0-1` are prereleases to npm; CI publishes every release under the `latest`
+dist-tag, so `npm install bbb-bot` gets the newest one. Publishing needs the repository secret
+`NPM_TOKEN` (an npm automation token for the `bbb-bot` package).
 
 ---
 
