@@ -4,6 +4,7 @@
 
 ### Changed
 - License changed from MIT to LGPL-3.0-or-later to align with BigBlueButton. Added LICENSE and per-file license headers.
+- Moved to its own repository (blindsidenetworks-ps/bbb-bot); verified against BigBlueButton 4.0.
 
 ## v0.1.0-4
 

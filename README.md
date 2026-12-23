@@ -1,6 +1,6 @@
 # bbb-bot
 
-A TypeScript library that implements a headless [BigBlueButton](https://bigbluebutton.org/) 3.0 client for chat. It joins a BBB meeting as a named user, subscribes to public and private chat messages, and sends chat messages — exactly as the browser HTML5 client does, but without a UI.
+A TypeScript library that implements a headless [BigBlueButton](https://bigbluebutton.org/) 3.0 and 4.0 client for chat. It joins a BBB meeting as a named user, subscribes to public and private chat messages, and sends chat messages — exactly as the browser HTML5 client does, but without a UI.
 
 This library has **no AI in it**. It is a pure BBB 3.0 protocol client. AI or persona logic belongs in a separate component that imports this.
 
@@ -23,7 +23,7 @@ BBB 3.0 replaced the legacy Meteor/MongoDB stack with a GraphQL layer. bbb-bot r
 ## Requirements
 
 - **Node.js 20 LTS** or later
-- A running **BigBlueButton 3.0** server (this library is not compatible with BBB 2.x)
+- A running **BigBlueButton 3.0 or 4.0** server (not compatible with BBB 2.x)
 - The BBB server's **shared secret** (found in `/etc/bigbluebutton/bbb-web.properties` as `securitySalt`, or via `bbb-conf --secret`)
 - A **meeting must already exist** before the bot joins — create one via the BBB HTTP API or through Greenlight/Moodle
 

@@ -18,6 +18,14 @@
         "bot"
     ],
     "license": "LGPL-3.0-or-later",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/blindsidenetworks-ps/bbb-bot.git"
+    },
+    "homepage": "https://github.com/blindsidenetworks-ps/bbb-bot#readme",
+    "bugs": {
+        "url": "https://github.com/blindsidenetworks-ps/bbb-bot/issues"
+    },
     "engines": {
         "node": ">=20"
     },

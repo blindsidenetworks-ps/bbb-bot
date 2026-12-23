@@ -1,5 +1,5 @@
 /*
- * This file is part of bbb-bot - https://github.com/blindsidenetworks-ps/bbb-ai-participant
+ * This file is part of bbb-bot
  *
  * bbb-bot is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
