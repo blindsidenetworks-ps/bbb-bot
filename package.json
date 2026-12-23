@@ -1,6 +1,6 @@
 {
     "name": "bbb-bot",
-    "version": "0.1.0-6",
+    "version": "0.2.0-1",
     "description": "Headless BigBlueButton 3.0 client for chat",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
